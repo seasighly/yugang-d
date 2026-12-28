@@ -161,6 +161,9 @@ Remove-Item $zipPath -Force -ErrorAction SilentlyContinue
 $exe = Get-ChildItem $InstallDir -Filter '*.exe' -File -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $exe) { Bad "no exe found in the package"; exit 1 }
 $exePath = $exe.FullName
+
+# record installed version (used by update.ps1)
+try { Set-Content -Path (Join-Path $InstallDir 'VERSION') -Value $Version -Encoding ASCII } catch { }
 Ok "installed to $InstallDir"
 Ok "executable: $($exe.Name)"
 
